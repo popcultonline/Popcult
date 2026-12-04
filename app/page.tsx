@@ -1,3 +1,5 @@
+import { HolidayHero } from "@/components/holiday/HolidayHero";
+import { getSiteSeason } from "@/data/season";
 import { connection } from "next/server";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
@@ -13,10 +15,10 @@ export default async function Home() {
   // Request-time Server Component: capture once and reuse during client hydration.
   // eslint-disable-next-line react-hooks/purity -- connection() explicitly opts into request-time rendering.
   const initialMinute = Math.floor(Date.now() / 60000);
+  const season = getSiteSeason(new Date(initialMinute * 60000));
   return (
     <>
-      <SeasonalPromotion initialMinute={initialMinute} />
-      <Hero />
+      {season === "classic" ? <><SeasonalPromotion initialMinute={initialMinute} /><Hero /></> : <HolidayHero festive={season === "christmas"} />}
       <CredibilityStrip />
       <div className="flex flex-col">
         <div className="order-2 md:order-1">

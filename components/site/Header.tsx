@@ -14,7 +14,7 @@ export function Header() {
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-28 lg:px-8">
         <Link
           href="/"
-          className="relative block h-12 w-52 shrink-0 rounded-sm sm:h-14 sm:w-60 lg:h-16 lg:w-72"
+          className="holiday-logo relative block h-12 w-52 shrink-0 rounded-sm sm:h-14 sm:w-60 lg:h-16 lg:w-72"
           aria-label="Pop Cult home"
         >
           <Image
@@ -25,6 +25,7 @@ export function Header() {
             sizes="(max-width: 640px) 208px, (max-width: 1024px) 240px, 288px"
             className="object-contain object-left"
           />
+          <span className="santa-hat" aria-hidden="true"><span /></span>
         </Link>
 
         <nav

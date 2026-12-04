@@ -1,0 +1,23 @@
+@font-face { font-family:"Berkshire Swash"; src:url('/seasonal/BerkshireSwash-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
+body[data-season="christmas"],body[data-season="december"] { --background:#fbf7ec; --foreground:#173e34; --primary:#b82732; --primary-foreground:#fff8ee; --muted-foreground:#52665b; --border:#cbd4c5; --ring:#b82732; --secondary:#e5ecdf; --accent:#e5ecdf; }
+body[data-season]:not([data-season="classic"]) > div > header { background:#103e32; border-bottom:4px solid #bb2d37; }
+body[data-season]:not([data-season="classic"]) > div > footer { background:#103e32; }
+body[data-season]:not([data-season="classic"]) main h2 { font-family:"Berkshire Swash",Georgia,serif; font-weight:400; letter-spacing:-.025em; }
+body[data-season]:not([data-season="classic"]) [class~="bg-[#eee8f6]"] { background:#e5ecdf; }
+body[data-season]:not([data-season="classic"]) a[class~="bg-[#ffe200]"] { background:#b82732; color:#fff8ee; }
+body[data-season]:not([data-season="classic"]) a[class~="bg-[#ffe200]"]:hover { background:#99232d; }
+body[data-season]:not([data-season="classic"]) #categories article { border-radius:8px 8px 34px 8px; border:5px solid #fff; box-shadow:0 5px 0 #c7d4c5; }
+body[data-season]:not([data-season="classic"]) #categories article:nth-child(even) { border-color:#e5ecdf; }
+body[data-season="christmas"] > div > header::after { content:""; position:absolute; bottom:-6px; left:0; right:0; height:4px; background:repeating-linear-gradient(120deg,#fbf7ec 0 10px,#b82732 10px 20px); }
+body[data-season]:not([data-season="classic"]) a:focus-visible { outline:3px solid #b98d36; outline-offset:4px; }
+@font-face { font-family:"Nunito"; src:url('/holiday/Nunito.ttf') format('truetype'); font-weight:200 1000; font-style:normal; font-display:swap; }
+body[data-season]:not([data-season="classic"]) { font-family:"Nunito",system-ui,sans-serif; }
+.santa-hat { display:none; }
+body[data-season="christmas"] .santa-hat { display:block; position:absolute; z-index:2; width:35px; height:30px; left:-7px; top:-12px; transform:rotate(-18deg); pointer-events:none; }
+.santa-hat::before { content:""; position:absolute; inset:0 2px 5px; background:#d33440; border-radius:75% 25% 10% 10%; clip-path:polygon(0 100%,17% 39%,44% 6%,70% 0,100% 25%,84% 42%,68% 26%,100% 100%); }
+.santa-hat::after { content:""; position:absolute; bottom:0; left:0; width:35px; height:10px; border-radius:8px; background:#fff9ef; box-shadow:0 2px 2px #0002; }
+.santa-hat > span { position:absolute; width:10px; height:10px; right:-1px; top:4px; border-radius:50%; background:#fff9ef; }
+body[data-season]:not([data-season="classic"]) a[class~="bg-[#ffe200]"] { border:2px solid #fff1d9; border-radius:16px 23px 17px 22px; box-shadow:0 3px 0 #76212b; font-weight:900; }
+
+body[data-season="christmas"] .santa-hat { top:-21px; left:5%; transform-origin:50% 100%; transform:translateX(-50%) rotate(-12deg) scale(.65); }
+@media(min-width:1024px) { body[data-season="christmas"] .santa-hat { top:-20px; transform:translateX(-50%) rotate(-12deg) scale(.75); } }

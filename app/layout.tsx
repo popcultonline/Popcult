@@ -1,3 +1,6 @@
+import { connection } from "next/server";
+import { getSiteSeason } from "@/data/season";
+import "./holiday.css";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -44,18 +47,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
+  const season = getSiteSeason(new Date());
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
       className="h-full scroll-smooth antialiased"
     >
-      <body className="min-h-full bg-background text-foreground">
+      <body data-season={season} className="min-h-full bg-background text-foreground">
         <div className="flex min-h-screen flex-col">
           <a
             href="#main-content"
